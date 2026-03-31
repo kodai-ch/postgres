@@ -2,7 +2,7 @@
   "name": "@kodai-ch/postgres",
   "version": "0.1.0",
   "description": "PostgreSQL library with typed queries, migrations, and testing utilities",
-  "private": true,
+  "private": false,
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm -r test",
@@ -26,5 +26,9 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kodai-ch/postgres.git"
   }
 }

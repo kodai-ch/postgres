@@ -30,5 +30,10 @@
   "publishConfig": {
     "provenance": true,
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kodai-ch/postgres.git",
+    "directory": "packages/core"
   }
 }
