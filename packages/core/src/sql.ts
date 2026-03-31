@@ -37,7 +37,11 @@ export function sql(strings: TemplateStringsArray, ...values: unknown[]): SqlQue
       
       // Handle nested SqlQuery (subqueries)
       if (isSqlQuery(value)) {
-        text += value.text;
+        // Renumber parameters from the nested query
+        const renumberedText = value.text.replace(/\$(\d+)/g, (_, num) => {
+          return `$${paramIndex + parseInt(num, 10) - 1}`;
+        });
+        text += renumberedText;
         params.push(...value.values);
         paramIndex += value.values.length;
       } else {

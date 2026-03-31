@@ -23,6 +23,37 @@ describe('sql tagged template', () => {
     expect(query.values).toEqual([true]);
   });
 
+  it('should renumber parameters when embedding nested queries with preceding values', () => {
+    const userId = 123;
+    const statusFilter = sql`status = ${'active'}`;
+    const query = sql`SELECT * FROM users WHERE id = ${userId} AND ${statusFilter}`;
+    expect(query.text).toBe('SELECT * FROM users WHERE id = $1 AND status = $2');
+    expect(query.values).toEqual([123, 'active']);
+  });
+
+  it('should renumber parameters for multiple nested queries', () => {
+    const ageFilter = sql`age >= ${18}`;
+    const statusFilter = sql`status = ${'active'}`;
+    const query = sql`SELECT * FROM users WHERE ${ageFilter} AND ${statusFilter}`;
+    expect(query.text).toBe('SELECT * FROM users WHERE age >= $1 AND status = $2');
+    expect(query.values).toEqual([18, 'active']);
+  });
+
+  it('should handle nested queries with multiple parameters', () => {
+    const dateFilter = sql`created_at BETWEEN ${'2024-01-01'} AND ${'2024-12-31'}`;
+    const query = sql`SELECT * FROM users WHERE ${dateFilter} AND active = ${true}`;
+    expect(query.text).toBe('SELECT * FROM users WHERE created_at BETWEEN $1 AND $2 AND active = $3');
+    expect(query.values).toEqual(['2024-01-01', '2024-12-31', true]);
+  });
+
+  it('should handle deeply nested sql queries', () => {
+    const inner = sql`active = ${true}`;
+    const middle = sql`(${inner} AND verified = ${false})`;
+    const query = sql`SELECT * FROM users WHERE ${middle}`;
+    expect(query.text).toBe('SELECT * FROM users WHERE (active = $1 AND verified = $2)');
+    expect(query.values).toEqual([true, false]);
+  });
+
   it('should handle various types', () => {
     const num = 42;
     const str = 'hello';
