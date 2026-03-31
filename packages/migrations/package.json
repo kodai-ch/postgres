@@ -1,6 +1,6 @@
 {
   "name": "@kodai-ch/postgres-migrations",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PostgreSQL migration CLI and API (SQL-based)",
   "type": "module",
   "main": "./dist/index.js",

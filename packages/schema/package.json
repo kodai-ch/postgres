@@ -1,6 +1,6 @@
 {
   "name": "@kodai-ch/postgres-schema",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PostgreSQL schema enforcement and validation",
   "type": "module",
   "main": "./dist/index.js",

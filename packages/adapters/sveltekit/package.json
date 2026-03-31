@@ -1,6 +1,6 @@
 {
   "name": "@kodai-ch/postgres-sveltekit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SvelteKit adapter for @kodai-ch/postgres",
   "type": "module",
   "main": "./dist/index.js",
