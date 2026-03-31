@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# PostgreSQL testing template files
+.postgres-testing/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Schema file (generated, but should be committed)
+# Uncomment if you want to ignore schema.sql
+# schema.sql
+.direnv
+
+# Changesets pre-release state
+.changeset/pre.json

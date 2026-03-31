@@ -1,0 +1,25 @@
+{
+  "name": "@kodai-ch/postgres-example-basic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "db:generate": "postgres-migrate generate",
+    "db:migrate": "postgres-migrate run",
+    "db:rollback": "postgres-migrate rollback",
+    "db:status": "postgres-migrate status",
+    "schema:generate": "postgres-schema",
+    "schema:check": "postgres-schema --check"
+  },
+  "dependencies": {
+    "@kodai-ch/postgres-core": "workspace:*",
+    "@kodai-ch/postgres-migrations": "workspace:*",
+    "@kodai-ch/postgres-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.0",
+    "@kodai-ch/postgres-testing": "workspace:*",
+    "vitest": "^1.0.0"
+  }
+}

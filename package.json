@@ -1,0 +1,30 @@
+{
+  "name": "@kodai-ch/postgres",
+  "version": "0.1.0",
+  "description": "PostgreSQL library with typed queries, migrations, and testing utilities",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev": "pnpm --filter @kodai-ch/postgres-example-basic test",
+    "migrate:generate": "pnpm --filter @kodai-ch/postgres-example-basic db:generate",
+    "migrate:run": "pnpm --filter @kodai-ch/postgres-example-basic db:migrate",
+    "migrate:status": "pnpm --filter @kodai-ch/postgres-example-basic db:status",
+    "schema:generate": "pnpm --filter @kodai-ch/postgres-example-basic schema:generate",
+    "schema:check": "pnpm --filter @kodai-ch/postgres-example-basic schema:check",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "changeset:publish": "pnpm build && changeset publish",
+    "changeset:status": "changeset status --since main"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@kodai-ch/postgres-core",
+  "version": "0.1.0",
+  "description": "Core PostgreSQL query builder with typed results",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "pg": "^8.11.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.10.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "peerDependencies": {
+    "pg": "^8.0.0"
+  },
+  "publishConfig": {
+    "provenance": true,
+    "access": "public"
+  }
+}

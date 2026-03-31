@@ -1,0 +1,8 @@
+# Example environment variables
+# Copy to .envrc or .env and customize
+
+# Database connection string
+export DATABASE_URL="postgres://user:password@localhost:5432/myapp"
+
+# Path to migrations directory (default: ./migrations)
+export MIGRATIONS_PATH="./migrations"
