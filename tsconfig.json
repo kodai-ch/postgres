@@ -11,7 +11,7 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "composite": true
+    "composite": true,
   },
   "references": [
     { "path": "./packages/core" },
@@ -19,6 +19,6 @@
     { "path": "./packages/testing" },
     { "path": "./packages/schema" },
     { "path": "./packages/adapters/sveltekit" },
-    { "path": "./packages/adapters/tanstack-start" }
-  ]
+    { "path": "./packages/adapters/tanstack-start" },
+  ],
 }
